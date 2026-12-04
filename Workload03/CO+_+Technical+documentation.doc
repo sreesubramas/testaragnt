@@ -1,0 +1,587 @@
+Date: Thu, 12 Nov 2026 11:57:35 +0000 (UTC)
+Message-ID: <465857740.51.1794484655038@fe05717ceab3>
+Subject: Exported From Confluence
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	boundary="----=_Part_50_974663202.1794484655038"
+
+------=_Part_50_974663202.1794484655038
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Content-Location: file:///C:/exported.html
+
+<html xmlns=3D"urn:w3-org-ns:HTML" xmlns:o=3D"urn:schemas-microsoft-com:off=
+ice:office" xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:w=3D"urn:schema=
+s-microsoft-com:office:word">
+<head>
+<meta content=3D"text/html; charset=3Dutf-8" http-equiv=3D"Content-Type"/>
+<title>CO | Technical documentation</title>
+<!--[if gte mso 9]>
+    <xml>
+        <o:OfficeDocumentSettings>
+            <o:TargetScreenSize>1024x640</o:TargetScreenSize>
+            <o:PixelsPerInch>72</o:PixelsPerInch>
+            <o:AllowPNG/>
+        </o:OfficeDocumentSettings>
+        <w:WordDocument>
+            <w:View>Print</w:View>
+            <w:Zoom>90</w:Zoom>
+            <w:DoNotOptimizeForBrowser/>
+        </w:WordDocument>
+    </xml>
+    <![endif]-->
+<style>
+                <!--
+        @page Section1 {
+            size: 8.5in 11.0in;
+            margin: 1.0in;
+            mso-header-margin: .5in;
+            mso-footer-margin: .5in;
+            mso-paper-source: 0;
+        }
+
+        table {
+            border: solid 1px;
+            border-collapse: collapse;
+        }
+
+        table td, table th {
+            border: solid 1px;
+            padding: 5px;
+        }
+
+        td {
+            page-break-inside: avoid;
+        }
+
+        tr {
+            page-break-after: avoid;
+        }
+
+        div.Section1 {
+            page: Section1;
+        }
+
+        /* Confluence print stylesheet. Common to all themes for print medi=
+a */
+/* Full of !important until we improve batching for print CSS */
+
+@media print {
+    #main {
+        padding-bottom: 1em !important; /* The default padding of 6em is to=
+o much for printouts */
+    }
+
+    body {
+        font: var(--ds-font-body-small, Arial, Helvetica, FreeSans, sans-se=
+rif);
+    }
+
+    body, #full-height-container, #main, #page, #content, .has-personal-sid=
+ebar #content {
+        background: var(--ds-surface, #fff) !important;
+        color: var(--ds-text, #000) !important;
+        border: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+    }
+
+    a, a:link, a:visited, a:focus, a:hover, a:active {
+        color: var(--ds-text, #000);
+    }
+
+    #content h1,
+    #content h2,
+    #content h3,
+    #content h4,
+    #content h5,
+    #content h6 {
+        page-break-after: avoid;
+    }
+
+    pre {
+        font: var(--ds-font-code, Monaco, "Courier New", monospace);
+    }
+
+    #header,
+    .aui-header-inner,
+    #navigation,
+    #sidebar,
+    .sidebar,
+    #personal-info-sidebar,
+    .ia-fixed-sidebar,
+    .page-actions,
+    .navmenu,
+    .ajs-menu-bar,
+    .noprint,
+    .inline-control-link,
+    .inline-control-link a,
+    a.show-labels-editor,
+    .global-comment-actions,
+    .comment-actions,
+    .quick-comment-container,
+    #addcomment {
+        display: none !important;
+    }
+
+    /* CONF-28544 cannot print multiple pages in IE */
+    #splitter-content {
+        position: relative !important;
+    }
+
+    .comment .date::before {
+        content: none !important; /* remove middot for print view */
+    }
+
+    h1.pagetitle img {
+        height: auto;
+        width: auto;
+    }
+
+    .print-only {
+        display: block;
+    }
+
+    #footer {
+        position: relative !important; /* CONF-17506 Place the footer at en=
+d of the content */
+        margin: 0;
+        padding: 0;
+        background: none;
+        clear: both;
+    }
+
+    #poweredby {
+        border-top: none;
+        background: none;
+    }
+
+    #poweredby li.print-only {
+        display: list-item;
+        font-style: italic;
+    }
+
+    #poweredby li.noprint {
+        display: none;
+    }
+
+    /* no width controls in print */
+    .wiki-content .table-wrap,
+    .wiki-content p,
+    .panel .codeContent,
+    .panel .codeContent pre,
+    .image-wrap {
+        overflow: visible !important;
+    }
+
+    /* TODO - should this work? */
+    #children-section,
+    #comments-section .comment,
+    #comments-section .comment .comment-body,
+    #comments-section .comment .comment-content,
+    #comments-section .comment p {
+        page-break-inside: avoid;
+    }
+
+    #page-children a {
+        text-decoration: none;
+    }
+
+    /**
+     hide twixies
+
+     the specificity here is a hack because print styles
+     are getting loaded before the base styles. */
+    #comments-section.pageSection .section-header,
+    #comments-section.pageSection .section-title,
+    #children-section.pageSection .section-header,
+    #children-section.pageSection .section-title,
+    .children-show-hide {
+        padding-left: 0;
+        margin-left: 0;
+    }
+
+    .children-show-hide.icon {
+        display: none;
+    }
+
+    /* personal sidebar */
+    .has-personal-sidebar #content {
+        margin-right: 0px;
+    }
+
+    .has-personal-sidebar #content .pageSection {
+        margin-right: 0px;
+    }
+
+    .no-print, .no-print * {
+        display: none !important;
+    }
+}
+-->
+    </style>
+</head>
+<body>
+<h1>CO | Technical documentation</h1>
+<div class=3D"Section1">
+<div class=3D"confluence-information-macro confluence-information-macro-not=
+e">
+<span class=3D"aui-icon aui-icon-small aui-iconfont-warning confluence-info=
+rmation-macro-icon"></span>
+<div class=3D"confluence-information-macro-body">
+<p local-id=3D"6f9a5b63-cfeb-4b21-a1eb-e9dde2f47c2a">Under construction</p>
+</div>
+</div>
+<div class=3D"confluence-information-macro confluence-information-macro-inf=
+ormation">
+<span class=3D"aui-icon aui-icon-small aui-iconfont-info confluence-informa=
+tion-macro-icon"></span>
+<div class=3D"confluence-information-macro-body">
+<p local-id=3D"67d465b0-22c7-4977-97bf-21a39b90a38f">Technical Documentatio=
+n will be linked here</p>
+</div>
+</div>
+<h2 id=3D"CO|Technicaldocumentation-TechnicalArchitecture" local-id=3D"35cc=
+4697-1f89-4592-977c-0c3b9add2361">Technical Architecture</h2>
+<p local-id=3D"91a1203a-e2eb-4c48-b7ca-26698df7fa76"></p>
+<div class=3D"table-wrap">
+<table class=3D"confluenceTable" data-layout=3D"center" data-local-id=3D"b7=
+f94778-b1a8-4c0e-93a9-00b6d1bf6bb6" data-table-width=3D"1691">
+<colgroup>
+<col style=3D"width: 560.0px;"/>
+<col style=3D"width: 568.0px;"/>
+<col style=3D"width: 563.0px;"/>
+</colgroup>
+<tbody>
+<tr data-local-id=3D"90630887-73eb-4872-b8b1-5e2e4b4710a6">
+<th class=3D"confluenceTh" data-local-id=3D"a26d851c-0ec6-4706-8207-2e66c28=
+591df">
+<p local-id=3D"c559c553-dc43-4645-abe4-37adea2167bc"><strong>Question </str=
+ong></p>
+</th>
+<th class=3D"confluenceTh" data-local-id=3D"47022a31-4666-4171-bb31-3a6e492=
+91aa3">
+<p local-id=3D"b75bab23-03c1-480c-8816-daf298b8ade7"><strong>Answer</strong=
+></p>
+</th>
+<th class=3D"confluenceTh" data-local-id=3D"a34fe3a1-365a-4b9f-8e3b-4546ae5=
+a76c8">
+<p local-id=3D"3e48b966-40a3-47c8-b7bf-24f7ad8ae23c"><strong>Notes</strong>=
+</p>
+</th>
+</tr>
+<tr data-local-id=3D"4eae81a9-adf9-491f-b7c6-c6bacd7897eb">
+<td class=3D"confluenceTd" data-local-id=3D"6043e19a-9b0f-4863-aed3-37490ef=
+27739">
+<p local-id=3D"23625a62-7b7e-49de-bf52-1eb1c4ceb13c">Does this workload req=
+uire one or more Virtual machine(s)?</p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"231cbb18-2a28-4e29-94d1-6168c44=
+88150"><span style=3D"background-color:#fff2a8;color:#222;">Yes; PRD at lea=
+st 2 RHEL 9 app VMs in separate AZs and an SPX SFTP ingress tier (initially=
+ 2 VMs). DEV/QAS sizing TBD.</span></td>
+<td class=3D"confluenceTd" data-local-id=3D"fcbb7192-a6dc-4c8c-8ac8-8e396fb=
+09c61">
+<p local-id=3D"a27344a3-e8b7-4829-a7cc-7232bce17429">Yes / No - Number</p>
+</td>
+</tr>
+<tr data-local-id=3D"6b139afe-db98-4d6e-bb3c-be4d80b52cd7">
+<td class=3D"confluenceTd" data-local-id=3D"32d50e8d-1918-4878-855d-39f0a36=
+d37bf">
+<p local-id=3D"9f0c983a-2df2-47fa-9966-7c5596a709e1">If Yes, then please le=
+t us know if you need Azure Native (Entra AD only) or OnPremise AD (Domain =
+joined machine which is visible in both Azure Entra and OnPremise AD)?</p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"05577453-60b4-4169-89fd-4181961=
+14f7b"><span>On-premises AD Kerberos/SPNEGO for Windows SSO. Confirm Linux =
+domain-join vs service keytab design, SPN, DNS, clock sync and keytab rotat=
+ion with AD owner.</span></td>
+<td class=3D"confluenceTd" data-local-id=3D"c7e8e706-56e4-4c10-a04f-2a8f364=
+6a88e">
+<p local-id=3D"b7f1570e-72ff-4956-b920-ce9a716de6f2">Azure Entra AD only (o=
+r) Domain Joined through On premise AD</p>
+</td>
+</tr>
+<tr data-local-id=3D"4250db64-68ae-4123-85ec-01a52abdd7c4">
+<td class=3D"confluenceTd" data-local-id=3D"24fa9228-5ca2-4588-b06c-f2f785f=
+10790">
+<p local-id=3D"99bc6082-395b-4cb7-ac09-46b12764b169">Interfaces to other ap=
+plications or systems?</p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"92f5d3eb-2e78-4116-9a74-5813e9d=
+bf3c3"><span style=3D"background-color:#fff2a8;color:#222;">Wuppertal WMS -=
+&gt; SPX SFTP private WAN TCP 22 hourly. Acknowledge receipt only after the=
+ completed file has a confirmed recoverable copy in the second EU region; o=
+n copy failure do not acknowledge, retain the local file and have WMS retry=
+, subject to WMS contract. DR uses secondary private SFTP LB and idempotent=
+ replay. SPX -&gt; DHL HTTPS TCP 443 per order. Browser -&gt; private SPX H=
+TTPS TCP 443; SPX -&gt; AD KDC/DNS and private PostgreSQL TCP 5432. Address=
+es, acknowledgment and resend contract TBD.</span></td>
+<td class=3D"confluenceTd" data-local-id=3D"108f6d87-d9ae-46c1-8e65-a77acce=
+eb022">
+<p local-id=3D"c128e27a-32a4-4376-bb91-c705c7e20678">Source, Target, Data t=
+ype, Connection type, Connection interval, Port , Protocol</p>
+<p local-id=3D"ba647981-0427-42a5-a804-74294cee6e3f">If possible attach the=
+ entire interface definition files.</p>
+</td>
+</tr>
+<tr data-local-id=3D"bbf354fd-d4df-43c0-9087-77b85f21d4df">
+<td class=3D"confluenceTd" data-local-id=3D"44da8214-d202-4ed2-86b8-97c27e5=
+44356">
+<p local-id=3D"6cfc8552-e612-43f3-9647-6b449627ddd1">What CI/CD Platform do=
+ you use?</p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"dbd1e1c8-7325-4ad4-8d0f-595e7da=
+7894c"><span>Azure DevOps, Terraform IaC and gated DEV -&gt; QAS -&gt; PRD =
+pipelines; environment-scoped identities and reviewer approvals.</span></td>
+<td class=3D"confluenceTd" data-local-id=3D"c77355b1-69c2-4532-abec-78eb515=
+51525">
+<p local-id=3D"67c1f607-8acc-4216-972c-9f9000568045">Azure DevOps, GitHub, =
+GitLab etc.</p>
+<p local-id=3D"92fa9932-9376-4d1a-82bb-9bdae259292d">Key SPOC for Azure Dev=
+Ops &amp; GitHub Shared IT organization - Michael Sliwak (Cloud Architect -=
+ M365 Services)</p>
+</td>
+</tr>
+<tr data-local-id=3D"e1782f9f-e608-4d35-9c8d-e3e127cff5a0">
+<td class=3D"confluenceTd" data-local-id=3D"5eb85339-e1fc-489b-862a-41b1c5a=
+54510">
+<p local-id=3D"c61532d1-2d5d-4ace-be7f-1c7b3ab15aaf">Do you already have li=
+cense and the number of users requiring the DevOps platform?</p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"d417d503-0482-4d6a-a892-8f898f2=
+84f8f"><span style=3D"background-color:#fff2a8;color:#222;">Eight DevOps te=
+am members; Azure DevOps seat/license status TBD (do not assume existing li=
+cense).</span></td>
+<td class=3D"confluenceTd" data-local-id=3D"2311bd45-a31b-45c5-ad4a-d623143=
+f2de8">
+<p local-id=3D"c034ab2a-22ba-46d6-a55f-65eac3a1e949"></p>
+</td>
+</tr>
+<tr data-local-id=3D"4a528639-30fa-403a-94aa-bf3bd2b6e58c">
+<td class=3D"confluenceTd" data-local-id=3D"b5d58371-ff1c-4236-9253-b47fc97=
+ef4a5">
+<p local-id=3D"090ef7a9-0011-432f-aad7-5a14d800d637">Components - how many =
+tiers?</p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"937c5da6-c6b9-45fa-a71f-dbda8d4=
+cfca8"><span>Three logical tiers: private HTTPS app VMs, private SFTP/Blob =
+ingest, PostgreSQL (~50 GB); plus identity/WAN, Key Vault, monitoring/backu=
+p and controlled outbound DHL egress.</span></td>
+<td class=3D"confluenceTd" data-local-id=3D"819e33a3-0d4a-4827-80e7-ff51a0d=
+3af23">
+<p local-id=3D"65f304e9-3d4e-4abd-b02b-edb4779d8641">[e.g.: application ser=
+ver, database server]</p>
+</td>
+</tr>
+<tr data-local-id=3D"c8fb71e9-19ad-4e08-9427-ea07b1773d8c">
+<td class=3D"confluenceTd" data-local-id=3D"52a6a79c-7712-49f2-9326-0347443=
+aa498">
+<p local-id=3D"bb6dd77a-2d93-42ff-b3b3-8bd49ee853d6">Operating system for t=
+he components?</p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"37d8761e-67ab-4974-a5a3-9da64fc=
+03e3c"><span>RHEL 9 on SPX app and SFTP VMs; Java 17 Spring Boot app. Propo=
+sed managed PostgreSQL Flexible Server has provider-managed OS; alternative=
+ self-hosted PostgreSQL needs decision.</span></td>
+<td class=3D"confluenceTd" data-local-id=3D"cfb99cb2-50d4-4f68-a577-a97e1fb=
+cb8b8">
+<p local-id=3D"a58369eb-4d55-4f68-946f-65b4b274fdb9"></p>
+</td>
+</tr>
+<tr data-local-id=3D"69eb383a-f4f4-4046-989f-802876b25d65">
+<td class=3D"confluenceTd" data-local-id=3D"4c5d2cb5-307e-4bea-84e4-f7ea86f=
+7468c">
+<p local-id=3D"0442016a-e75f-4ecc-adac-51e2b75d7720">Application architectu=
+re description</p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"6fbb01fc-42e4-4ec9-8b83-67f6008=
+39f05"><span style=3D"background-color:#fff2a8;color:#222;">See architectur=
+e.png and architecture.drawio. Germany West Central PRD multi-zone, propose=
+d France Central EU DR; managed DB HA, asynchronous replica, second EU stoc=
+k landing with replay and secondary SFTP/WMS routing. Acknowledge completed=
+ WMS file only after second EU copy is confirmed; failed copy means no ackn=
+owledgment and WMS retry (contract TBD). Monthly audit backups independent.=
+ Targets require validation.</span></td>
+<td class=3D"confluenceTd" data-local-id=3D"b84ddcc5-b28b-4ef8-a942-46c1605=
+0ffaf">
+<p local-id=3D"f2ff0be4-f971-430a-bea9-ba14f568c448">Link Solution Architec=
+ture if possible</p>
+</td>
+</tr>
+<tr data-local-id=3D"de74731d-34a8-4aa5-8ac4-514298c2540c">
+<td class=3D"confluenceTd" data-local-id=3D"9af7897f-0fb3-4149-9c94-5dd33b2=
+e70d9">
+<p local-id=3D"fd2ecd24-2954-46f8-8f23-389f683ec2ac">Software deployment me=
+thod</p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"63cb204a-ca86-4e30-82c9-21fc044=
+41ddb"><span>Team-owned Terraform for Azure infrastructure; Azure DevOps bu=
+ild/test/scan/plan/approval/apply/deploy; immutable artifacts, rolling depl=
+oyment, migration review and Sunday after 22:00 local change window.</span>=
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"69a61530-9b45-40dd-88e5-75a0cfa=
+e6aee">
+<p local-id=3D"4dfc461e-22ee-4838-a12f-20132fd2f4dc">(e.g. code pipelines, =
+frequencies , release management setup etc)</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id=3D"CO|Technicaldocumentation-TechnicalArchitecture-SAPspecific" loca=
+l-id=3D"e16ce5c1-a2a5-4c8d-bf4b-bcc0e8aecdab">Technical Architecture - SAP =
+specific</h2>
+<p local-id=3D"46b374fc-2f4c-4b00-b7de-e5d993cc4890"></p>
+<div class=3D"table-wrap">
+<table class=3D"confluenceTable" data-layout=3D"center" data-local-id=3D"9a=
+c5c507-b8f0-4385-9f85-fe9463e632ef" data-table-width=3D"1691">
+<colgroup>
+<col style=3D"width: 563.0px;"/>
+<col style=3D"width: 565.0px;"/>
+<col style=3D"width: 563.0px;"/>
+</colgroup>
+<tbody>
+<tr data-local-id=3D"704ba402-3973-4f3f-a025-5ad9b97e3171">
+<th class=3D"confluenceTh" data-local-id=3D"28c5e6e8-f232-4c02-a310-47539bf=
+7e11c">
+<p local-id=3D"47c4d9f4-a1ca-4e64-ad6f-cf7b1b145b24"><strong>Question </str=
+ong></p>
+</th>
+<th class=3D"confluenceTh" data-local-id=3D"6f944a24-0b79-45d2-bbaa-7e9a3c3=
+0a07d">
+<p local-id=3D"400b2e40-b1c6-4a02-b766-bc26cb580953"><strong>Answer</strong=
+></p>
+</th>
+<th class=3D"confluenceTh" data-local-id=3D"7d876f38-3949-4064-b2aa-1b6e3ca=
+25e83">
+<p local-id=3D"77fa174c-e4d7-4494-8cb1-82024d6a7813"><strong>Notes</strong>=
+</p>
+</th>
+</tr>
+<tr data-local-id=3D"3ad4b0d6-ec60-4858-906d-bd5eefb75370">
+<td class=3D"confluenceTd" data-local-id=3D"fbc56d41-9f83-4b85-afd2-4d5239b=
+75439">
+<p local-id=3D"fbeb7f72-d695-487b-9dbb-6b303c0f9c43">SAP System Identifier<=
+/p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"5b359e06-e81b-430d-8062-9ffdfb7=
+4ac5a"><span>Not applicable - SAP-only SID, client-copy and transport field=
+s; SPX is not an SAP workload.</span></td>
+<td class=3D"confluenceTd" data-local-id=3D"f834f137-521c-44b7-8a1f-34f9cd0=
+c80a0">
+<p local-id=3D"11ecc787-4add-4e6d-91ab-26c198292d35"></p>
+</td>
+</tr>
+<tr data-local-id=3D"ec9f98a3-ab88-4855-9fb1-07a8a5d54b81">
+<td class=3D"confluenceTd" data-local-id=3D"d6709553-4bdf-467e-8e2d-44ec80a=
+e3ea0">
+<p local-id=3D"def6ea79-c5bc-43d5-875c-0d11b1939f27">System Design Requeste=
+d (Options: DEV, QA, PRD, SBX, TRG)</p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"1c967cb6-d0b0-451f-afe7-8add9b3=
+bd248"><span>DEV, QAS and PRD requested for SPX; QAS maps to template QA op=
+tion; no SAP client copy.</span></td>
+<td class=3D"confluenceTd" data-local-id=3D"cec41d9a-effe-47b2-b357-a0d082d=
+0e82e">
+<p local-id=3D"6a1d8ef8-90a6-43c3-bed0-e7c4fd9a8acb"></p>
+</td>
+</tr>
+<tr data-local-id=3D"e08e10a1-cbad-4209-b484-cf52e31098fe">
+<td class=3D"confluenceTd" data-local-id=3D"ec7525a9-62eb-4850-8ed9-984ecff=
+44d00">
+<p local-id=3D"26bcb509-780e-44ef-9315-37ec7bf49146">Client Design Requeste=
+d</p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"ab11af5f-e252-4ce0-b168-1fda8a4=
+a2d0c"><span>Not applicable - SAP-only SID, client-copy and transport field=
+s; SPX is not an SAP workload.</span></td>
+<td class=3D"confluenceTd" data-local-id=3D"7b10c0cd-1d2d-436d-b7a1-396a7fd=
+65e63">
+<p local-id=3D"8de10e2c-b23e-49f5-9d2f-808ca5ddf58b"></p>
+</td>
+</tr>
+<tr data-local-id=3D"15085930-1a3a-4a9f-917c-bf7e05d9c132">
+<td class=3D"confluenceTd" data-local-id=3D"ea6bbd66-7e25-4a3d-a0d3-453009c=
+cddc2">
+<p local-id=3D"e2281aed-4614-4eb9-ac20-a6a874a681f6">Client Copy Source req=
+uirements, Please provide Source SAP SID - Client and Profile for Copy</p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"736588f1-1a88-4bcc-ab2f-b0a73a6=
+aa612"><span>Not applicable - SAP-only SID, client-copy and transport field=
+s; SPX is not an SAP workload.</span></td>
+<td class=3D"confluenceTd" data-local-id=3D"ec8211fc-a97d-4cb2-8d00-c01e7bf=
+32263">
+<p local-id=3D"57a9f447-c3c9-4eb8-9ca4-0cbcfb6c7b0b"></p>
+</td>
+</tr>
+<tr data-local-id=3D"b57e99f3-4f8a-4b10-aa68-81949b698bfc">
+<td class=3D"confluenceTd" data-local-id=3D"f31f88f7-1e11-41db-a08a-0106bb8=
+751b4">
+<p local-id=3D"9e7a3994-80db-4f47-a7dc-a50af5035182">Interface definition r=
+equirements - If not already supplied in Firewall Rules worksheet</p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"93d4d1fd-c330-448c-b1d9-5d839b7=
+5023c"><span style=3D"background-color:#fff2a8;color:#222;">SPX interfaces:=
+ hourly WMS SFTP TCP 22 private WAN, acknowledgment only after confirmed se=
+cond-EU-region copy; failed copy -&gt; no ACK and WMS retry (contract TBD).=
+ DHL HTTPS TCP 443 per order. See communication matrix.</span></td>
+<td class=3D"confluenceTd" data-local-id=3D"50be28d9-b8ab-4ad1-8a88-4d6f4a7=
+54a51">
+<p local-id=3D"4d601480-fb57-4d63-b103-40c016bfc8e1"></p>
+</td>
+</tr>
+<tr data-local-id=3D"62aa984b-c4c8-4e17-911e-745d2ba14d59">
+<td class=3D"confluenceTd" data-local-id=3D"12cdf544-6d28-4fb4-a501-dc415f8=
+51a2a">
+<p local-id=3D"1acaa192-bcba-4ac7-85aa-ff06fe5cefdc">Transport Design Requi=
+rements</p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"4e806c4a-0c4e-4880-b204-349d07d=
+c83bd"><span>Not applicable - SAP-only SID, client-copy and transport field=
+s; SPX is not an SAP workload.</span></td>
+<td class=3D"confluenceTd" data-local-id=3D"407b64f6-1808-492e-8af4-3ce43bb=
+f5703">
+<p local-id=3D"a1e18ef0-9e6f-4278-a60c-d5c2f6a69f6f"></p>
+</td>
+</tr>
+<tr data-local-id=3D"01a3e2b7-3cc0-415d-ba34-bfebd137d09b">
+<td class=3D"confluenceTd" data-local-id=3D"625a1a24-f021-4f4b-88ba-6b0d1df=
+32216">
+<p local-id=3D"9d11c889-a43b-43a8-b1e6-d2b69dfe6f29">System Copy / Backup R=
+estore Requirements</p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"dfa0d393-56f9-42b1-a087-eebcf82=
+1bba9"><span>Non-SAP SPX: RPO &lt;=3D1 hour, RTO &lt;=3D4 hours; independen=
+t monthly PostgreSQL restore points for &gt;=3D6 months; QAS DR test must c=
+over stock copy, ACK and WMS retry.</span></td>
+<td class=3D"confluenceTd" data-local-id=3D"f0d75561-6255-4f4f-a17d-330e876=
+7a853">
+<p local-id=3D"95dcd968-e93f-475f-a789-b74fc0feb83f"></p>
+</td>
+</tr>
+<tr data-local-id=3D"9690a8e7-8f2b-4ef5-9985-75af9e57a419">
+<td class=3D"confluenceTd" data-local-id=3D"359e364b-4450-4d48-965d-09cee32=
+ce9f8">
+<p local-id=3D"8f7156f5-ef01-45a0-a0ed-4390fc8edd6a">User Requirements - Wh=
+ich is the Source System for User Master Refinement</p>
+</td>
+<td class=3D"confluenceTd" data-local-id=3D"e19270ba-b17b-4bb0-8f0a-0ab6bbe=
+114b5"><span>Technician identities originate in on-premises Active Director=
+y via Kerberos/SPNEGO; no SAP user master.</span></td>
+<td class=3D"confluenceTd" data-local-id=3D"af0f9bc1-f592-42e0-be0c-aa7eda2=
+93736">
+<p local-id=3D"99dbe80d-7337-453b-8a81-ebf4b4e32edf"></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</body>
+</html>
+------=_Part_50_974663202.1794484655038--

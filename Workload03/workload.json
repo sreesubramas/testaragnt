@@ -1,0 +1,132 @@
+{
+  "workload_folder": "Workload03",
+  "application": "Service Parts Exchange",
+  "abbreviation": "SPX",
+  "business_area": "Kobold After-Sales",
+  "business_owner": "Thomas Brandt",
+  "audience": "Approximately 400 internal repair technicians in Germany and France",
+  "purpose": "Look up spare parts, check stock and order parts for customer repairs",
+  "input_date": "2026-12-04",
+  "environments": ["DEV", "QAS", "PRD"],
+  "technical": {
+    "runtime": "Java 17 Spring Boot",
+    "operating_system": "Red Hat Enterprise Linux 9",
+    "database": "PostgreSQL, approximately 50 GB",
+    "identity": "Windows integrated SSO using Kerberos/SPNEGO against on-premises Active Directory",
+    "build_and_run": "Internal DevOps team (8 people), self-managed Azure environment using Terraform",
+    "ci_cd": "Azure DevOps pipelines",
+    "sftp": "Hourly stock file from Wuppertal warehouse management system via SFTP onto SPX-operated servers",
+    "shipping": "Outbound HTTPS call to DHL shipping API when a part is ordered"
+  },
+  "objectives": {
+    "availability": "99.95% PRD target; confirm measurement window and planned-maintenance treatment",
+    "rpo": "At most 1 hour of data loss",
+    "rto": "Service restored within 4 hours",
+    "data_location": "EU only including backup, telemetry, DR and storage",
+    "maintenance": "Sunday after 22:00 Europe/Berlin and Europe/Paris local time; length TBD",
+    "retention": "One recoverable monthly database backup point for at least 6 months"
+  },
+  "proposal": {
+    "primary_region": "Germany West Central (proposal; validate SKU/zone support and residency approval)",
+    "secondary_region": "France Central (proposal; business and privacy approval required)",
+    "app_tier": "Two or more RHEL 9/Java 17 application VMs across PRD availability zones behind a private internal load balancer; stateless service",
+    "file_tier": "Private SPX-operated SFTP ingress VMs behind an internal load balancer, separate from app VMs, with durable EU Blob landing and idempotent import; copy accepted files to a second EU landing store with a confirmed checkpoint; confirm whether dedicated ingress satisfies onto SPX servers",
+    "database_tier": "Private Azure Database for PostgreSQL Flexible Server, zone-redundant HA where supported; team approves managed-vs-self-hosted database control boundary",
+    "dr": "Warm cross-region asynchronous PostgreSQL replica, pre-provisioned private app and SFTP ingress, EU-secondary stock-file landing/replay and WMS failover routing. Confirm secondary copy before acknowledging accepted files or obtain WMS resend/reconciliation contract; monitor DB and file checkpoints, fence old writers, exercise full cutover. <=1h RPO and <=4h RTO remain unproven.",
+    "backup": "Operational PITR plus Azure Backup PostgreSQL Flexible Server GA long-term schedule with a monthly retained recovery point for >=6 months; verify policy capability, EU vault location and restore evidence; v2 preview is not assumed for PRD",
+    "integration": "On-prem WAN (approved VPN/ExpressRoute), private corporate DNS and Kerberos KDC; controlled outbound HTTPS to DHL; no public SPX or database endpoint"
+  },
+  "naming": {
+    "source": "templates/schema.naming.json",
+    "scope": "Patterns only: tenant prefix, IDs, quotas and global uniqueness not yet known",
+    "resource_group_pattern": "PRD-spx-gwc-rg",
+    "virtual_network_pattern": "PRD-spx-gwc-vnet",
+    "linux_vm_pattern": "prdgwcspxapp01vm",
+    "storage_pattern": "prdspxgwcst (global-uniqueness check pending)",
+    "key_vault_pattern": "prd-spx-gwc-kv (global-uniqueness check pending)",
+    "postgresql_flexible_server_pattern": "prd-spx-gwc-psql (FALLBACK: flexible-server type absent from naming JSON; owner must approve)"
+  },
+  "onboarding_fields": {
+    "BEE ID": "TBD - obtain BEE ID from service owner",
+    "SNOW ID": "TBD - request ServiceNow workload record",
+    "Jira ID": "TBD - create/associate onboarding work item",
+    "Application Name": "SPX - Service Parts Exchange",
+    "Application Description": "Kobold After-Sales spare-part lookup, stock visibility and repair-part ordering for ~400 internal technicians in DE/FR",
+    "Application Owner": "Thomas Brandt, Kobold After-Sales; notification email or group ID TBD",
+    "Technical Service": "SPX after-sales application; BEE-linked technical service ID TBD",
+    "Technical Owner": "TBD - named member of eight-person internal DevOps team",
+    "Location": "EU only. Proposed PRD Germany West Central, DR France Central; approve exact region codes with landing-zone owner",
+    "IT Product": "TBD - organizational IT product assignment",
+    "Organizational Unit": "Kobold After-Sales; official organizational unit code TBD",
+    "Workload Type": "Self-Managed (DevOps builds/runs Terraform); managed DB component requires approval",
+    "Workload Class": "TBD - shared or dedicated application-zone classification",
+    "Construction": "Internal eight-person DevOps team using Terraform / Azure DevOps",
+    "Operation": "Internal eight-person DevOps team; named on-call and escalation TBD",
+    "Data Classification": "TBD - security/privacy classification; shipment customer data may be personal",
+    "Environments": "DEV, QAS, PRD; isolate compute, data, access and pipeline approvals",
+    "High Availability": "99.95% availability target; multi-zone app and DB HA in PRD; calculate SLI and test failover",
+    "Loadbalancing": "Private internal L4 load balancer for HTTPS app; separate private SFTP entry; no public SPX endpoint",
+    "Disaster Recovery (RPO / RTO)": "RPO <= 1 hour; RTO <= 4 hours; proposed EU secondary and timed test. Async replica lag can exceed RPO."
+  },
+  "access_roles": {
+    "Owner (self-managed only)": "TBD - approved named DevOps leads / group UPNs; grant least privilege",
+    "Reader": "TBD - actual authorized group UPNs (template sample is not an assignment)",
+    "Contributor": "TBD - approved DevOps deployment group / federated pipeline identity",
+    "VMuser": "TBD - approved named operator UPNs; no technician VM login",
+    "VMadmin": "TBD - PIM/JIT privileged DevOps administrators"
+  },
+  "update_schedule": "Custom: Sunday after 22:00 local CET/CEST; exact recurrence, duration, change notice and platform schedule mapping TBD",
+  "vm_backup_schedule": "TBD - confirm VM policy; template offers vm-daily-1900-7d-4w-6m but DB monthly retention needs its own independent policy",
+  "technical_answers": {
+    "Does this workload require one or more Virtual machine(s)?": "Yes; PRD at least 2 RHEL 9 app VMs in separate AZs and an SPX SFTP ingress tier (initially 2 VMs). DEV/QAS sizing TBD.",
+    "If Yes, then please let us know if you need Azure Native (Entra AD only) or OnPremise AD (Domain joined machine which is visible in both Azure Entra and OnPremise AD)?": "On-premises AD Kerberos/SPNEGO for Windows SSO. Confirm Linux domain-join vs service keytab design, SPN, DNS, clock sync and keytab rotation with AD owner.",
+    "Interfaces to other applications or systems?": "Wuppertal WMS -> SPX SFTP private WAN TCP 22 hourly. Acknowledge receipt only after the completed file has a confirmed recoverable copy in the second EU region; on copy failure do not acknowledge, retain the local file and have WMS retry, subject to WMS contract. DR uses secondary private SFTP LB and idempotent replay. SPX -> DHL HTTPS TCP 443 per order. Browser -> private SPX HTTPS TCP 443; SPX -> AD KDC/DNS and private PostgreSQL TCP 5432. Addresses, acknowledgment and resend contract TBD.",
+    "What CI/CD Platform do you use?": "Azure DevOps, Terraform IaC and gated DEV -> QAS -> PRD pipelines; environment-scoped identities and reviewer approvals.",
+    "Do you already have license and the number of users requiring the DevOps platform?": "Eight DevOps team members; Azure DevOps seat/license status TBD (do not assume existing license).",
+    "Components - how many tiers?": "Three logical tiers: private HTTPS app VMs, private SFTP/Blob ingest, PostgreSQL (~50 GB); plus identity/WAN, Key Vault, monitoring/backup and controlled outbound DHL egress.",
+    "Operating system for the components?": "RHEL 9 on SPX app and SFTP VMs; Java 17 Spring Boot app. Proposed managed PostgreSQL Flexible Server has provider-managed OS; alternative self-hosted PostgreSQL needs decision.",
+    "Application architecture description": "See architecture.png and architecture.drawio. Germany West Central PRD multi-zone, proposed France Central EU DR; managed DB HA, asynchronous replica, second EU stock landing with replay and secondary SFTP/WMS routing. Acknowledge completed WMS file only after second EU copy is confirmed; failed copy means no acknowledgment and WMS retry (contract TBD). Monthly audit backups independent. Targets require validation.",
+    "Software deployment method": "Team-owned Terraform for Azure infrastructure; Azure DevOps build/test/scan/plan/approval/apply/deploy; immutable artifacts, rolling deployment, migration review and Sunday after 22:00 local change window."
+  },
+  "communication_rules": [
+    ["Technician SPX HTTPS", "Corporate technician client CIDRs TBD (DE/FR)", "SPX private app LB IP/FQDN TBD", "TCP", "443", "PRD app VM tier; internal only"],
+    ["WMS hourly SFTP stock", "Wuppertal WMS source CIDR TBD", "SPX private SFTP LB IP/FQDN TBD", "TCP", "22", "SPX SFTP ingress VM tier"],
+    ["SPX to AD Kerberos", "SPX app subnet CIDR TBD", "On-prem AD KDC IPs TBD", "TCP/UDP", "88", "Corporate KDC; validate additional join/rotation ports"],
+    ["SPX to AD DNS", "SPX app and ingress subnet CIDRs TBD", "Corporate DNS resolver IPs TBD", "TCP/UDP", "53", "Corporate AD-integrated DNS"],
+    ["SPX to PostgreSQL", "SPX app subnet CIDR TBD", "Private PostgreSQL IP/FQDN TBD", "TCP", "5432", "PostgreSQL private subnet"],
+    ["SFTP to durable stock landing", "SPX SFTP VM subnet CIDR TBD", "EU Blob private endpoint IP/FQDN TBD", "TCP", "443", "EU storage via private endpoint"],
+    ["SPX to DHL shipping API", "SPX egress via firewall/proxy TBD", "DHL API approved FQDNs TBD", "TCP", "443", "DHL external HTTPS egress"],
+    ["SPX to Key Vault", "SPX app VM subnet CIDR TBD", "EU Key Vault private endpoint TBD", "TCP", "443", "Approved EU Key Vault"],
+    ["SPX telemetry", "SPX app/ingress subnet CIDRs TBD", "Approved EU telemetry endpoints TBD", "TCP", "443", "Application Insights/Log Analytics; verify private link"],
+    ["DR app to on-prem AD", "EU secondary app subnet CIDR TBD", "On-prem AD KDC/DNS IPs TBD", "TCP/UDP", "88, 53", "Verify redundant private WAN to DR region"],
+    ["Cross-region PostgreSQL replication", "Primary PostgreSQL private network TBD", "Secondary EU replica network TBD", "TCP", "5432 (validate managed replication path)", "Provider-managed path; firewall entry only if needed"],
+    ["Stock file to EU-secondary landing", "Primary SFTP/Blob transfer identity or service CIDR TBD", "EU secondary Blob private endpoint TBD", "TCP", "443", "Acknowledge WMS only after second EU copy confirmed; on copy failure retain file, no ACK; WMS retries (contract TBD)"],
+    ["WMS SFTP DR entry", "Wuppertal WMS source CIDR TBD", "EU secondary private SFTP LB IP/FQDN TBD", "TCP", "22", "WMS failover delivery and unacknowledged-file retry/replay contract required"]
+  ],
+  "sap_answers": "Not applicable - SAP-only SID, client-copy and transport fields; SPX is not an SAP workload.",
+  "sap_environment_answer": "DEV, QAS and PRD requested for SPX; QAS maps to template QA option; no SAP client copy.",
+  "sap_interface_answer": "SPX interfaces: hourly WMS SFTP TCP 22 private WAN, acknowledgment only after confirmed second-EU-region copy; failed copy -> no ACK and WMS retry (contract TBD). DHL HTTPS TCP 443 per order. See communication matrix.",
+  "sap_backup_answer": "Non-SAP SPX: RPO <=1 hour, RTO <=4 hours; independent monthly PostgreSQL restore points for >=6 months; QAS DR test must cover stock copy, ACK and WMS retry.",
+  "sap_identity_answer": "Technician identities originate in on-premises Active Directory via Kerberos/SPNEGO; no SAP user master.",
+  "open_items": [
+    "Business owner: confirm 99.95% SLI measurement/exclusions, Sunday maintenance duration, DR scope and France Central EU location approval.",
+    "Security/privacy: determine data classification, customer address handling with DHL, EU telemetry/backup residency and retention outside database.",
+    "Identity/network: confirm AD SPN/keytab/domain join, WMS/WAN source and destination CIDRs, SFTP file contract and DHL API endpoints/auth.",
+    "WMS and storage owners: agree secondary-region SFTP routing, file resend retention, acceptance acknowledgment only after recoverable secondary copy, failed-copy handling, secondary Blob private networking and file/checkpoint reconciliation.",
+    "DevOps/DBA: decide managed PostgreSQL vs database OS control, provide team UPNs/roles, existing Azure DevOps licensing and subscription/landing-zone details.",
+    "Operations: load-test 400-user model, validate multi-zone availability, DB plus stock-file RPO, timed regional RTO and monthly >=6-month restore evidence.",
+    "Naming: agree org prefix and flexible-server naming entry (absent from JSON); check global namespace availability before Terraform apply."
+  ],
+  "assumptions": [
+    "Germany West Central primary and France Central DR are proposals, not approved residency placements.",
+    "Private dedicated SFTP tier qualifies as SPX-operated servers, pending WMS owner approval; no public SFTP listener.",
+    "Accepted stock file must be recoverable in the secondary EU region before WMS acknowledgment, or WMS must retain/replay the original; contract not agreed and this remains an unproven design dependency.",
+    "Managed PostgreSQL is proposed, although full environment control may require self-hosted database on RHEL VMs.",
+    "Azure Backup long-term GA weekly backups plus >=6-month retained monthly recovery point must be confirmed against actual policy, independent from 1-hour RPO.",
+    "99.95% and <=1h RPO / <=4h RTO are unproven targets until end-to-end QAS exercises."
+  ],
+  "references": [
+    "https://learn.microsoft.com/en-us/azure/backup/backup-azure-database-postgresql-flex-overview",
+    "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-read-replicas"
+  ]
+}
